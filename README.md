@@ -4,81 +4,81 @@ Shared specs for madtsuki projects.
 
 ## madtsuki.json
 
-Every madtsuki project keeps a `madtsuki.json` at its repository root. The [madtsuki website](https://madtsuki.com) reads it to render the project's page and listing: title, tagline, description, tags, logos, images, videos, links and colors.
+Every madtsuki project keeps a `madtsuki.json` at its repository root. The [madtsuki website](https://madtsuki.com) reads it to render the project's card and page.
 
-- Schema: [`schema/madtsuki.schema.json`](schema/madtsuki.schema.json) (JSON Schema 2020-12)
-- Example: [`examples/lanternfall.json`](examples/lanternfall.json)
+- Schema: [`schema/v1/madtsuki.schema.json`](schema/v1/madtsuki.schema.json) (JSON Schema 2020-12)
+- Examples: [`examples/lanternfall.json`](examples/lanternfall.json) (one language, one theme), [`examples/translations-and-themes.json`](examples/translations-and-themes.json) (everything localized and themed)
 
 Point your file at the schema for editor completion and checks:
 
 ```json
 {
-  "$schema": "https://raw.githubusercontent.com/madtsuki/madtsuki/main/schema/madtsuki.schema.json",
+  "$schema": "https://raw.githubusercontent.com/madtsuki/madtsuki/main/schema/v1/madtsuki.schema.json",
   "schemaVersion": 1,
   "slug": "my-game",
   "title": "My Game",
   "tagline": "One line for cards and link previews.",
   "type": "game",
-  "status": "prototype"
+  "status": "prototype",
+  "links": [{ "kind": "play", "url": "https://my-game.madtsuki.com" }]
 }
 ```
+
+### Two patterns
+
+**Localized text.** Any text field (`title`, `tagline`, `description`, alt text, video titles, link labels, credit roles) is either a plain string in `defaultLocale` or a map of locale to string:
+
+```json
+"defaultLocale": "en",
+"title": "Moonlit",
+"tagline": { "en": "A tiny game.", "ja": "小さなゲーム。", "pt-BR": "Um jogo pequeno." }
+```
+
+Readers pick the requested locale, then its bare language (`pt` for `pt-BR`), then `defaultLocale`. Include `defaultLocale` in every map. Locales are [BCP 47](https://www.rfc-editor.org/info/bcp47) tags.
+
+Images, videos and links that only make sense in one language take `locale` and are shown only there (a trailer with Japanese voice, a Japanese forum).
+
+**Themed values.** Any image `src`, video `poster` or color is either one value or one per color scheme:
+
+```json
+"logos": { "icon": { "src": { "light": "assets/icon-ink.svg", "dark": "assets/icon-glow.svg" }, "alt": "Moonlit" } },
+"colors": { "primary": "#7a5cff", "background": { "light": "#fdfbf5", "dark": "#07101e" } }
+```
+
+A themed object needs both `light` and `dark`; use a single value when they're the same.
 
 ### Fields
 
 | Field | Required | What it is |
 | --- | --- | --- |
-| `schemaVersion` | yes | Always `1` for now. |
+| `schemaVersion` | yes | `1`. |
 | `slug` | yes | Lowercase, dashes; unique across madtsuki. Used in website URLs. |
-| `title` | yes | Display name. |
-| `tagline` | yes | One line, plain text, ≤140 chars. |
+| `title` | yes | Display name (localized, ≤80 chars). |
+| `tagline` | yes | One line, plain text (localized, ≤140 chars). |
 | `type` | yes | `game`, `tool`, `library`, `website`, `other`. |
 | `status` | yes | `concept`, `prototype`, `alpha`, `beta`, `released`, `archived`. |
-| `description` | | Markdown for the project page. |
+| `defaultLocale` | | Language of plain strings and the fallback for maps. Default `en`. |
+| `description` | | Markdown for the project page (localized). |
 | `featured`, `releasedAt` | | Home-page feature flag; first release date. |
-| `tags`, `genres` | | Lowercase dashed strings. |
+| `tags`, `genres` | | Lowercase dashed ids (not localized). |
 | `platforms`, `controls`, `players` | | Where it runs, inputs, player counts and modes. |
+| `languages` | | Languages the project itself is available in. |
 | `license` | | SPDX expression. |
-| `urls` | | `homepage`, `play`, `repository`, `docs`, `changelog`, `issues`, `download`. |
-| `links` | | Any other `{ label, url, kind }`: stores, socials, press. |
+| `links` | | `{ kind, url, label?, locale? }` in display order. Kinds: `play`, `homepage`, `source`, `docs`, `changelog`, `issues`, `download` (labelled by the site), and `store`, `community`, `social`, `press`, `video`, `article`, `other` (need a `label`). The repo is implied. |
 | `logos` | | `icon`, `mark`, `wordmark`, `lockup` images. |
-| `images` | | `{ kind, src, alt, width, height }`; kinds: `cover`, `banner`, `key-art`, `screenshot`, `og`, `gif`, `concept-art`, `other`. |
-| `videos` | | `{ kind, title, src \| url, poster, durationSec }`. |
-| `colors` | | `primary`, `accent`, `background`, `foreground` as hex, plus `light` / `dark` overrides. |
-| `defaultLocale` | | BCP 47 language of the file's text. Defaults to `en`. |
-| `translations` | | Per-locale overrides; see below. |
-| `credits` | | `{ name, roles, github, url }`. |
-
-### Light and dark mode
-
-Any image (logos, `images`) can carry `srcLight` and `srcDark` next to `src`: the site shows the one for its current color scheme and falls back to `src`. `colors.light` and `colors.dark` override the top-level colors per scheme.
-
-```json
-"logos": { "icon": { "src": "assets/icon.svg", "srcLight": "assets/icon-ink.svg", "alt": "My Game" } },
-"colors": { "primary": "#7a5cff", "light": { "background": "#ffffff" }, "dark": { "background": "#07101e" } }
-```
-
-### Translations
-
-Write the file in `defaultLocale`, then add `translations` keyed by BCP 47 locale. A translation may set `title`, `tagline`, `description`, `tags`, `urls`, `links`, `logos`, `images` and `videos`; each one replaces the top-level field for that locale (arrays are replaced whole), and anything left out falls back to the default.
-
-```json
-"defaultLocale": "en",
-"translations": {
-  "ja": { "title": "マイゲーム", "tagline": "…", "images": [{ "kind": "og", "src": "assets/og-ja.png", "alt": "…" }] },
-  "pt-BR": { "tagline": "…" }
-}
-```
-
-Full example: [`examples/translations-and-themes.json`](examples/translations-and-themes.json).
+| `images` | | `{ kind, src, alt, width?, height?, locale? }`; kinds: `cover`, `banner`, `key-art`, `screenshot`, `og`, `gif`, `concept-art`, `other`. |
+| `videos` | | `{ kind, title, src \| url, poster?, durationSec?, locale? }`. |
+| `colors` | | `primary`, `accent`, `background`, `foreground`: hex, themed. |
+| `credits` | | `{ name, roles?, github?, url? }`. |
 
 ### Asset paths
 
-`src`, `srcLight`, `srcDark` and `poster` take either an absolute `https://` URL or a path relative to the repository root (`assets/og.png`; no leading `/`, no `..`). The website resolves relative paths against the repository's default branch. Files must be committed: gitignored files (large videos, say) need a hosted URL instead.
+`src` and `poster` values take an absolute `https://` URL or a path relative to the repository root (`assets/og.png`; no leading `/`, no `..`). The website resolves relative paths against the repository's default branch, so files must be committed: gitignored files (large videos, say) need a hosted URL instead.
 
 ## Validate
 
 ```sh
 npm install
-npm run validate                                            # the examples
-node scripts/validate.mjs schema/madtsuki.schema.json ../my-game/madtsuki.json
+npm run validate                                                   # the examples
+node scripts/validate.mjs schema/v1/madtsuki.schema.json ../my-game/madtsuki.json
 ```
