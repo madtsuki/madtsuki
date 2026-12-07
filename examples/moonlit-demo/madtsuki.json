@@ -1,0 +1,37 @@
+{
+  "$schema": "https://raw.githubusercontent.com/madtsuki/madtsuki/main/schema/v1/madtsuki.schema.json",
+  "schemaVersion": 1,
+  "slug": "moonlit-demo",
+  "defaultLocale": "en",
+  "title": "Moonlit Demo",
+  "tagline": "A tiny game that shows translations and light/dark assets.",
+  "description": "Plain **Markdown**. Translations live in `.madtsuki/madtsuki.<locale>.json`.",
+  "type": "game",
+  "status": "prototype",
+  "languages": ["en", "ja"],
+  "links": [
+    { "kind": "play", "url": "https://example.com/play" },
+    { "kind": "community", "url": "https://example.com/discord", "label": "Discord" }
+  ],
+  "logos": {
+    "icon": {
+      "src": { "light": "https://cdn.example.com/moonlit/icon-ink.svg", "dark": "https://cdn.example.com/moonlit/icon-glow.svg" },
+      "alt": "Moonlit Demo icon"
+    }
+  },
+  "images": [
+    { "kind": "og", "src": "https://cdn.example.com/moonlit/og.png", "alt": "Moonlit Demo", "width": 1200, "height": 630 },
+    {
+      "kind": "screenshot",
+      "src": { "light": "shots/garden-day.png", "dark": "shots/garden-night.png" },
+      "alt": "The garden level"
+    }
+  ],
+  "videos": [{ "kind": "trailer", "title": "Trailer", "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ" }],
+  "colors": {
+    "primary": "#7a5cff",
+    "background": { "light": "#fdfbf5", "dark": "#07101e" },
+    "foreground": { "light": "#141a33", "dark": "#efe9d8" }
+  },
+  "credits": [{ "name": "madtsuki", "roles": ["Everything"], "github": "madtsuki" }]
+}

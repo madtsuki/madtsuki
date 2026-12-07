@@ -1,0 +1,5 @@
+{
+  "$schema": "https://raw.githubusercontent.com/madtsuki/madtsuki/main/schema/v1/madtsuki.translation.schema.json",
+  "schemaVersion": 1,
+  "tagline": "Um jogo pequeno que mostra traduções e assets claros/escuros."
+}

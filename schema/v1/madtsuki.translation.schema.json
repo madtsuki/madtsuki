@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/madtsuki/madtsuki/main/schema/v1/madtsuki.translation.schema.json",
+  "title": "madtsuki translation",
+  "description": "A translation of a project's madtsuki.json, kept at .madtsuki/madtsuki.<locale>.json (e.g. .madtsuki/madtsuki.ja.json, .madtsuki/madtsuki.pt-BR.json). Each field replaces the same field of madtsuki.json for that locale; fields left out fall back to madtsuki.json. Readers look for the requested locale, then its bare language (\"pt\" for \"pt-BR\"), then use madtsuki.json as is.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Editor hint: the URL of this schema."
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "tagline": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 140
+    },
+    "description": {
+      "type": "string",
+      "description": "GitHub-flavored Markdown."
+    }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "title"
+      ]
+    },
+    {
+      "required": [
+        "tagline"
+      ]
+    },
+    {
+      "required": [
+        "description"
+      ]
+    }
+  ]
+}

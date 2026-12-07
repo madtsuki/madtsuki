@@ -2,10 +2,17 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/madtsuki/madtsuki/main/schema/v1/madtsuki.schema.json",
   "title": "madtsuki.json",
-  "description": "Metadata for a madtsuki project, kept in madtsuki.json at the root of its repository. The madtsuki website reads it to render the project's card and page.\n\nTwo patterns run through the file:\n- Localized: any text field is a plain string (in defaultLocale) or a map of locale to string, e.g. {\"en\": \"Hello\", \"ja\": \"こんにちは\"}. A reader picks the requested locale, then its bare language (\"pt\" for \"pt-BR\"), then defaultLocale.\n- Themed: any image source, poster or color is a single value or {\"light\": …, \"dark\": …} for the site's color scheme.",
+  "description": "Metadata for a madtsuki project, kept in madtsuki.json at the root of its repository. The madtsuki website reads it to render the project's card and page.\n\nText is written in defaultLocale. Translations live beside it in .madtsuki/madtsuki.<locale>.json (see madtsuki.translation.schema.json), which override title, tagline and description for that locale.\n\nThemed values: any image source, poster or color is a single value or {\"light\": …, \"dark\": …} for the site's color scheme.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "slug", "title", "tagline", "type", "status"],
+  "required": [
+    "schemaVersion",
+    "slug",
+    "title",
+    "tagline",
+    "type",
+    "status"
+  ],
   "properties": {
     "$schema": {
       "type": "string",
@@ -24,25 +31,42 @@
     "defaultLocale": {
       "$ref": "#/$defs/locale",
       "default": "en",
-      "description": "Language of plain-string text in this file, and the fallback for localized maps. Every localized map should include it."
+      "description": "Language of the text in this file (BCP 47). Translations for other locales go in .madtsuki/madtsuki.<locale>.json."
     },
     "title": {
-      "$ref": "#/$defs/localizedText",
-      "description": "Display name. At most 80 characters."
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "Display name. Translatable."
     },
     "tagline": {
-      "$ref": "#/$defs/localizedText",
-      "description": "One line for cards, listings and link previews. Plain text, at most 140 characters."
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 140,
+      "description": "One line for cards, listings and link previews. Plain text. Translatable."
     },
     "description": {
-      "$ref": "#/$defs/localizedText",
-      "description": "Longer description for the project page. GitHub-flavored Markdown."
+      "type": "string",
+      "description": "Longer description for the project page. GitHub-flavored Markdown. Translatable."
     },
     "type": {
-      "enum": ["game", "tool", "library", "website", "other"]
+      "enum": [
+        "game",
+        "tool",
+        "library",
+        "website",
+        "other"
+      ]
     },
     "status": {
-      "enum": ["concept", "prototype", "alpha", "beta", "released", "archived"]
+      "enum": [
+        "concept",
+        "prototype",
+        "alpha",
+        "beta",
+        "released",
+        "archived"
+      ]
     },
     "featured": {
       "type": "boolean",
@@ -58,43 +82,83 @@
       "type": "array",
       "uniqueItems": true,
       "maxItems": 20,
-      "items": { "$ref": "#/$defs/tag" },
+      "items": {
+        "$ref": "#/$defs/tag"
+      },
       "description": "Lowercase dashed tags for filtering and search, e.g. \"rollback-netcode\". Not localized: they are ids."
     },
     "genres": {
       "type": "array",
       "uniqueItems": true,
-      "items": { "$ref": "#/$defs/tag" },
+      "items": {
+        "$ref": "#/$defs/tag"
+      },
       "description": "Game genres, e.g. \"platformer\"."
     },
     "platforms": {
       "type": "array",
       "uniqueItems": true,
-      "items": { "enum": ["web", "windows", "macos", "linux", "android", "ios", "console", "other"] }
+      "items": {
+        "enum": [
+          "web",
+          "windows",
+          "macos",
+          "linux",
+          "android",
+          "ios",
+          "console",
+          "other"
+        ]
+      }
     },
     "languages": {
       "type": "array",
       "uniqueItems": true,
-      "items": { "$ref": "#/$defs/locale" },
+      "items": {
+        "$ref": "#/$defs/locale"
+      },
       "description": "Languages the project itself is available in (its UI, text, voice), as opposed to the locales this file is translated into."
     },
     "players": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "min": { "type": "integer", "minimum": 1 },
-        "max": { "type": "integer", "minimum": 1 },
+        "min": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 1
+        },
         "modes": {
           "type": "array",
           "uniqueItems": true,
-          "items": { "enum": ["single-player", "local-multiplayer", "online-multiplayer", "co-op", "versus", "bots"] }
+          "items": {
+            "enum": [
+              "single-player",
+              "local-multiplayer",
+              "online-multiplayer",
+              "co-op",
+              "versus",
+              "bots"
+            ]
+          }
         }
       }
     },
     "controls": {
       "type": "array",
       "uniqueItems": true,
-      "items": { "enum": ["keyboard", "mouse", "gamepad", "touch", "phone-as-controller"] }
+      "items": {
+        "enum": [
+          "keyboard",
+          "mouse",
+          "gamepad",
+          "touch",
+          "phone-as-controller"
+        ]
+      }
     },
     "license": {
       "type": "string",
@@ -103,17 +167,31 @@
     "links": {
       "type": "array",
       "description": "Where to go next, in display order. The source repository is implied by where the file lives; add a \"source\" link only to point elsewhere.",
-      "items": { "$ref": "#/$defs/link" }
+      "items": {
+        "$ref": "#/$defs/link"
+      }
     },
     "logos": {
       "type": "object",
       "additionalProperties": false,
       "description": "Brand marks. Prefer SVG.",
       "properties": {
-        "icon": { "$ref": "#/$defs/image", "description": "Square app icon / avatar." },
-        "mark": { "$ref": "#/$defs/image", "description": "Symbol without text." },
-        "wordmark": { "$ref": "#/$defs/image", "description": "Name as a logotype." },
-        "lockup": { "$ref": "#/$defs/image", "description": "Mark and wordmark together." }
+        "icon": {
+          "$ref": "#/$defs/image",
+          "description": "Square app icon / avatar."
+        },
+        "mark": {
+          "$ref": "#/$defs/image",
+          "description": "Symbol without text."
+        },
+        "wordmark": {
+          "$ref": "#/$defs/image",
+          "description": "Name as a logotype."
+        },
+        "lockup": {
+          "$ref": "#/$defs/image",
+          "description": "Mark and wordmark together."
+        }
       }
     },
     "images": {
@@ -122,23 +200,35 @@
       "items": {
         "type": "object",
         "$ref": "#/$defs/image",
-        "required": ["kind"]
+        "required": [
+          "kind"
+        ]
       }
     },
     "videos": {
       "type": "array",
       "description": "Trailers and gameplay, in display order.",
-      "items": { "$ref": "#/$defs/video" }
+      "items": {
+        "$ref": "#/$defs/video"
+      }
     },
     "colors": {
       "type": "object",
       "additionalProperties": false,
       "description": "Theme for the project's page and cards.",
       "properties": {
-        "primary": { "$ref": "#/$defs/themedColor" },
-        "accent": { "$ref": "#/$defs/themedColor" },
-        "background": { "$ref": "#/$defs/themedColor" },
-        "foreground": { "$ref": "#/$defs/themedColor" }
+        "primary": {
+          "$ref": "#/$defs/themedColor"
+        },
+        "accent": {
+          "$ref": "#/$defs/themedColor"
+        },
+        "background": {
+          "$ref": "#/$defs/themedColor"
+        },
+        "foreground": {
+          "$ref": "#/$defs/themedColor"
+        }
       }
     },
     "credits": {
@@ -147,12 +237,29 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["name"],
+        "required": [
+          "name"
+        ],
         "properties": {
-          "name": { "type": "string", "minLength": 1 },
-          "roles": { "type": "array", "items": { "$ref": "#/$defs/localizedText" } },
-          "github": { "type": "string", "pattern": "^[A-Za-z0-9-]+$", "description": "GitHub username." },
-          "url": { "$ref": "#/$defs/url" }
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "github": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9-]+$",
+            "description": "GitHub username."
+          },
+          "url": {
+            "$ref": "#/$defs/url"
+          }
         }
       }
     }
@@ -162,18 +269,6 @@
       "type": "string",
       "pattern": "^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$",
       "description": "BCP 47 language tag, e.g. \"en\", \"ja\", \"pt-BR\", \"zh-Hant\"."
-    },
-    "localizedText": {
-      "description": "A string in defaultLocale, or a map of locale to string.",
-      "anyOf": [
-        { "type": "string", "minLength": 1 },
-        {
-          "type": "object",
-          "minProperties": 1,
-          "propertyNames": { "$ref": "#/$defs/locale" },
-          "additionalProperties": { "type": "string", "minLength": 1 }
-        }
-      ]
     },
     "tag": {
       "type": "string",
@@ -190,21 +285,36 @@
       "minLength": 1,
       "description": "An absolute http(s) URL, or a path relative to the repository root (no leading slash, no ..), resolved against the default branch. Files must be committed.",
       "anyOf": [
-        { "pattern": "^https?://" },
-        { "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$))[^\\s:]+$" }
+        {
+          "pattern": "^https?://"
+        },
+        {
+          "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$))[^\\s:]+$"
+        }
       ]
     },
     "themedAsset": {
       "description": "One asset for both color schemes, or one per scheme.",
       "anyOf": [
-        { "$ref": "#/$defs/asset" },
+        {
+          "$ref": "#/$defs/asset"
+        },
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["light", "dark"],
+          "required": [
+            "light",
+            "dark"
+          ],
           "properties": {
-            "light": { "$ref": "#/$defs/asset", "description": "Shown in light mode (on light backgrounds)." },
-            "dark": { "$ref": "#/$defs/asset", "description": "Shown in dark mode (on dark backgrounds)." }
+            "light": {
+              "$ref": "#/$defs/asset",
+              "description": "Shown in light mode (on light backgrounds)."
+            },
+            "dark": {
+              "$ref": "#/$defs/asset",
+              "description": "Shown in dark mode (on dark backgrounds)."
+            }
           }
         }
       ]
@@ -216,14 +326,23 @@
     "themedColor": {
       "description": "One color for both color schemes, or one per scheme.",
       "anyOf": [
-        { "$ref": "#/$defs/color" },
+        {
+          "$ref": "#/$defs/color"
+        },
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["light", "dark"],
+          "required": [
+            "light",
+            "dark"
+          ],
           "properties": {
-            "light": { "$ref": "#/$defs/color" },
-            "dark": { "$ref": "#/$defs/color" }
+            "light": {
+              "$ref": "#/$defs/color"
+            },
+            "dark": {
+              "$ref": "#/$defs/color"
+            }
           }
         }
       ]
@@ -231,63 +350,147 @@
     "image": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["src", "alt"],
+      "required": [
+        "src",
+        "alt"
+      ],
       "properties": {
         "kind": {
-          "enum": ["cover", "banner", "key-art", "screenshot", "og", "gif", "concept-art", "other"],
+          "enum": [
+            "cover",
+            "banner",
+            "key-art",
+            "screenshot",
+            "og",
+            "gif",
+            "concept-art",
+            "other"
+          ],
           "description": "Required in images. cover: card art (16:9 or 3:4); banner: wide header; og: 1200x630 link preview."
         },
-        "src": { "$ref": "#/$defs/themedAsset" },
+        "src": {
+          "$ref": "#/$defs/themedAsset"
+        },
         "alt": {
-          "$ref": "#/$defs/localizedText",
+          "type": "string",
           "description": "Alt text. Leave decorative images out instead of giving empty alt text."
         },
-        "width": { "type": "integer", "minimum": 1 },
-        "height": { "type": "integer", "minimum": 1 },
-        "locale": {
-          "$ref": "#/$defs/locale",
-          "description": "Show only for this locale (e.g. art with Japanese text). Omit for all locales. To swap versions rather than add one, tag the default version with defaultLocale too."
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
         }
       }
     },
     "video": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["kind", "title"],
-      "oneOf": [{ "required": ["src"] }, { "required": ["url"] }],
+      "required": [
+        "kind",
+        "title"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "src"
+          ]
+        },
+        {
+          "required": [
+            "url"
+          ]
+        }
+      ],
       "properties": {
-        "kind": { "enum": ["trailer", "gameplay", "howto", "devlog", "other"] },
-        "title": { "$ref": "#/$defs/localizedText" },
-        "src": { "$ref": "#/$defs/asset", "description": "Video file (mp4/webm)." },
-        "url": { "$ref": "#/$defs/url", "description": "Hosted video page, e.g. YouTube or Vimeo." },
-        "poster": { "$ref": "#/$defs/themedAsset", "description": "Still shown before playback." },
-        "durationSec": { "type": "number", "exclusiveMinimum": 0 },
-        "locale": {
-          "$ref": "#/$defs/locale",
-          "description": "Show only for this locale (e.g. a dubbed trailer). Omit for all locales. To swap versions rather than add one, tag the default version with defaultLocale too."
+        "kind": {
+          "enum": [
+            "trailer",
+            "gameplay",
+            "howto",
+            "devlog",
+            "other"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "src": {
+          "$ref": "#/$defs/asset",
+          "description": "Video file (mp4/webm)."
+        },
+        "url": {
+          "$ref": "#/$defs/url",
+          "description": "Hosted video page, e.g. YouTube or Vimeo."
+        },
+        "poster": {
+          "$ref": "#/$defs/themedAsset",
+          "description": "Still shown before playback."
+        },
+        "durationSec": {
+          "type": "number",
+          "exclusiveMinimum": 0
         }
       }
     },
     "link": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["kind", "url"],
+      "required": [
+        "kind",
+        "url"
+      ],
       "properties": {
         "kind": {
-          "enum": ["play", "homepage", "source", "docs", "changelog", "issues", "download", "store", "community", "social", "press", "video", "article", "other"],
+          "enum": [
+            "play",
+            "homepage",
+            "source",
+            "docs",
+            "changelog",
+            "issues",
+            "download",
+            "store",
+            "community",
+            "social",
+            "press",
+            "video",
+            "article",
+            "other"
+          ],
           "description": "play: the build to play right now. The website labels well-known kinds itself; store, social, community, press, video, article and other need a label."
         },
-        "url": { "$ref": "#/$defs/url" },
-        "label": { "$ref": "#/$defs/localizedText" },
-        "locale": {
-          "$ref": "#/$defs/locale",
-          "description": "Show only for this locale (e.g. a Japanese community). Omit for all locales."
+        "url": {
+          "$ref": "#/$defs/url"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "if": {
-        "properties": { "kind": { "enum": ["store", "social", "community", "press", "video", "article", "other"] } }
+        "properties": {
+          "kind": {
+            "enum": [
+              "store",
+              "social",
+              "community",
+              "press",
+              "video",
+              "article",
+              "other"
+            ]
+          }
+        }
       },
-      "then": { "required": ["label"] }
+      "then": {
+        "required": [
+          "label"
+        ]
+      }
     }
   }
 }

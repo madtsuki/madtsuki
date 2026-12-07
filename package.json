@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "validate": "node scripts/validate.mjs schema/v1/madtsuki.schema.json examples"
+    "validate": "node scripts/validate.mjs examples"
   },
   "devDependencies": {
     "ajv": "^8.17.1",
