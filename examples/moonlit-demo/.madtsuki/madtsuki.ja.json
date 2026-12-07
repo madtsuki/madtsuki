@@ -1,0 +1,7 @@
+{
+  "$schema": "https://raw.githubusercontent.com/madtsuki/madtsuki/main/schema/v1/madtsuki.translation.schema.json",
+  "schemaVersion": 1,
+  "title": "ムーンリット・デモ",
+  "tagline": "翻訳とライト／ダークのアセットを示す小さなゲーム。",
+  "description": "ふつうの **Markdown**。翻訳は `.madtsuki/madtsuki.<locale>.json` に置きます。"
+}
