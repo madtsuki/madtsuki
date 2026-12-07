@@ -26,7 +26,7 @@
     "wordmark": { "src": "assets/wordmark.svg", "alt": "Moonlit Demo" }
   },
   "images": [
-    { "kind": "og", "src": "assets/og.png", "alt": "Moonlit Demo", "width": 1200, "height": 630 },
+    { "kind": "og", "src": "assets/og.png", "alt": "Moonlit Demo", "width": 1200, "height": 630, "locale": "en" },
     { "kind": "og", "src": "assets/og-ja.png", "alt": "ムーンリット・デモ", "width": 1200, "height": 630, "locale": "ja" },
     {
       "kind": "screenshot",
@@ -35,7 +35,7 @@
     }
   ],
   "videos": [
-    { "kind": "trailer", "title": "Trailer", "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ" },
+    { "kind": "trailer", "title": "Trailer", "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ", "locale": "en" },
     { "kind": "trailer", "title": "トレーラー", "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ", "locale": "ja" }
   ],
   "colors": {

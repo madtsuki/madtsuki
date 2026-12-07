@@ -36,7 +36,7 @@ Point your file at the schema for editor completion and checks:
 
 Readers pick the requested locale, then its bare language (`pt` for `pt-BR`), then `defaultLocale`. Include `defaultLocale` in every map. Locales are [BCP 47](https://www.rfc-editor.org/info/bcp47) tags.
 
-Images, videos and links that only make sense in one language take `locale` and are shown only there (a trailer with Japanese voice, a Japanese forum).
+Images, videos and links that only make sense in one language take `locale`. Untagged items show in every locale; tagged ones show only in the locale that best matches the reader (same fallback as text, over the tagged locales and `defaultLocale`). To *swap* a version rather than add one, tag both: an English trailer with `"locale": "en"` and a Japanese one with `"locale": "ja"` give English and Portuguese readers the first and Japanese readers the second.
 
 **Themed values.** Any image `src`, video `poster` or color is either one value or one per color scheme:
 

@@ -246,7 +246,7 @@
         "height": { "type": "integer", "minimum": 1 },
         "locale": {
           "$ref": "#/$defs/locale",
-          "description": "Show only for this locale (e.g. art with Japanese text). Omit for all locales."
+          "description": "Show only for this locale (e.g. art with Japanese text). Omit for all locales. To swap versions rather than add one, tag the default version with defaultLocale too."
         }
       }
     },
@@ -264,7 +264,7 @@
         "durationSec": { "type": "number", "exclusiveMinimum": 0 },
         "locale": {
           "$ref": "#/$defs/locale",
-          "description": "Show only for this locale (e.g. a dubbed trailer). Omit for all locales."
+          "description": "Show only for this locale (e.g. a dubbed trailer). Omit for all locales. To swap versions rather than add one, tag the default version with defaultLocale too."
         }
       }
     },
