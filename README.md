@@ -80,7 +80,7 @@ A themed object needs both `light` and `dark`; use a single value when they're t
 | `images` | | `{ kind, src, alt, width?, height? }`; kinds: `cover`, `banner`, `key-art`, `screenshot`, `og`, `gif`, `concept-art`, `other`. |
 | `videos` | | `{ kind, title, src \| url, poster?, durationSec? }`. |
 | `colors` | | `primary`, `accent`, `background`, `foreground`: hex, themed. |
-| `credits` | | `{ name, roles?, github?, url? }`. |
+| `credits` | | `{ name, roles?, github?, url? }`: the team, contributors, and third-party assets used. Shown as credits, not authorship. |
 
 ### Asset paths
 

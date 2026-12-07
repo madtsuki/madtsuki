@@ -233,7 +233,7 @@
     },
     "credits": {
       "type": "array",
-      "description": "People behind the project.",
+      "description": "Who and what to credit: the team, contributors, and third-party art, sound or code the project uses (with roles such as \"Art and sound (CC0)\").",
       "items": {
         "type": "object",
         "additionalProperties": false,
