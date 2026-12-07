@@ -184,13 +184,26 @@
     "colors": {
       "type": "object",
       "additionalProperties": false,
-      "description": "Theme for the project's page and cards.",
+      "description": "Theme for the project's page and cards. The top-level colors apply in both modes; light and dark override them per color scheme.",
       "properties": {
         "primary": { "$ref": "#/$defs/color" },
         "accent": { "$ref": "#/$defs/color" },
         "background": { "$ref": "#/$defs/color" },
-        "foreground": { "$ref": "#/$defs/color" }
+        "foreground": { "$ref": "#/$defs/color" },
+        "light": { "$ref": "#/$defs/palette", "description": "Overrides when the site is in light mode." },
+        "dark": { "$ref": "#/$defs/palette", "description": "Overrides when the site is in dark mode." }
       }
+    },
+    "defaultLocale": {
+      "$ref": "#/$defs/locale",
+      "default": "en",
+      "description": "Language of the text in this file (BCP 47 tag, e.g. \"en\", \"pt-BR\")."
+    },
+    "translations": {
+      "type": "object",
+      "description": "Localized overrides keyed by BCP 47 locale (e.g. \"ja\", \"pt-BR\"). A field set here replaces the same top-level field for that locale; fields left out fall back to the defaultLocale value. Arrays (images, videos, links) are replaced whole, not merged.",
+      "propertyNames": { "$ref": "#/$defs/locale" },
+      "additionalProperties": { "$ref": "#/$defs/translation" }
     },
     "credits": {
       "type": "array",
@@ -232,6 +245,38 @@
       "type": "string",
       "pattern": "^#(?:[0-9a-fA-F]{3}){1,2}$"
     },
+    "palette": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "primary": { "$ref": "#/$defs/color" },
+        "accent": { "$ref": "#/$defs/color" },
+        "background": { "$ref": "#/$defs/color" },
+        "foreground": { "$ref": "#/$defs/color" }
+      }
+    },
+    "locale": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$",
+      "description": "BCP 47 language tag, e.g. \"en\", \"ja\", \"pt-BR\", \"zh-Hant\"."
+    },
+    "translation": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "description": "Fields that differ in one locale. Each replaces the top-level field of the same name.",
+      "properties": {
+        "title": { "$ref": "#/properties/title" },
+        "tagline": { "$ref": "#/properties/tagline" },
+        "description": { "$ref": "#/properties/description" },
+        "tags": { "$ref": "#/properties/tags" },
+        "urls": { "$ref": "#/properties/urls" },
+        "links": { "$ref": "#/properties/links" },
+        "logos": { "$ref": "#/properties/logos" },
+        "images": { "$ref": "#/properties/images" },
+        "videos": { "$ref": "#/properties/videos" }
+      }
+    },
     "image": {
       "type": "object",
       "required": ["src", "alt"],
@@ -240,7 +285,8 @@
         "alt": { "type": "string", "description": "Alt text. Empty only for purely decorative images." },
         "width": { "type": "integer", "minimum": 1 },
         "height": { "type": "integer", "minimum": 1 },
-        "srcDark": { "$ref": "#/$defs/asset", "description": "Variant for dark backgrounds." },
+        "srcLight": { "$ref": "#/$defs/asset", "description": "Variant to show in light mode (on light backgrounds). Falls back to src." },
+        "srcDark": { "$ref": "#/$defs/asset", "description": "Variant to show in dark mode (on dark backgrounds). Falls back to src." },
         "kind": true
       },
       "additionalProperties": false

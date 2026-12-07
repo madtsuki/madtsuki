@@ -43,12 +43,37 @@ Point your file at the schema for editor completion and checks:
 | `logos` | | `icon`, `mark`, `wordmark`, `lockup` images. |
 | `images` | | `{ kind, src, alt, width, height }`; kinds: `cover`, `banner`, `key-art`, `screenshot`, `og`, `gif`, `concept-art`, `other`. |
 | `videos` | | `{ kind, title, src \| url, poster, durationSec }`. |
-| `colors` | | `primary`, `accent`, `background`, `foreground` as hex. |
+| `colors` | | `primary`, `accent`, `background`, `foreground` as hex, plus `light` / `dark` overrides. |
+| `defaultLocale` | | BCP 47 language of the file's text. Defaults to `en`. |
+| `translations` | | Per-locale overrides; see below. |
 | `credits` | | `{ name, roles, github, url }`. |
+
+### Light and dark mode
+
+Any image (logos, `images`) can carry `srcLight` and `srcDark` next to `src`: the site shows the one for its current color scheme and falls back to `src`. `colors.light` and `colors.dark` override the top-level colors per scheme.
+
+```json
+"logos": { "icon": { "src": "assets/icon.svg", "srcLight": "assets/icon-ink.svg", "alt": "My Game" } },
+"colors": { "primary": "#7a5cff", "light": { "background": "#ffffff" }, "dark": { "background": "#07101e" } }
+```
+
+### Translations
+
+Write the file in `defaultLocale`, then add `translations` keyed by BCP 47 locale. A translation may set `title`, `tagline`, `description`, `tags`, `urls`, `links`, `logos`, `images` and `videos`; each one replaces the top-level field for that locale (arrays are replaced whole), and anything left out falls back to the default.
+
+```json
+"defaultLocale": "en",
+"translations": {
+  "ja": { "title": "マイゲーム", "tagline": "…", "images": [{ "kind": "og", "src": "assets/og-ja.png", "alt": "…" }] },
+  "pt-BR": { "tagline": "…" }
+}
+```
+
+Full example: [`examples/translations-and-themes.json`](examples/translations-and-themes.json).
 
 ### Asset paths
 
-`src`, `srcDark` and `poster` take either an absolute `https://` URL or a path relative to the repository root (`assets/og.png`; no leading `/`, no `..`). The website resolves relative paths against the repository's default branch. Files must be committed: gitignored files (large videos, say) need a hosted URL instead.
+`src`, `srcLight`, `srcDark` and `poster` take either an absolute `https://` URL or a path relative to the repository root (`assets/og.png`; no leading `/`, no `..`). The website resolves relative paths against the repository's default branch. Files must be committed: gitignored files (large videos, say) need a hosted URL instead.
 
 ## Validate
 

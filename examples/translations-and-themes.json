@@ -1,0 +1,4 @@
+{"schemaVersion":1,"slug":"demo","title":"Demo","tagline":"A demo","type":"game","status":"beta","defaultLocale":"en",
+ "logos":{"icon":{"src":"assets/icon.svg","srcLight":"assets/icon-dark-ink.svg","srcDark":"assets/icon-light-ink.svg","alt":"Demo"}},
+ "colors":{"primary":"#7a5cff","light":{"background":"#ffffff","foreground":"#111111"},"dark":{"background":"#07101e"}},
+ "translations":{"ja":{"title":"デモ","tagline":"デモです","images":[{"kind":"og","src":"assets/og-ja.png","alt":"デモ"}]},"pt-BR":{"tagline":"Uma demo"}}}
